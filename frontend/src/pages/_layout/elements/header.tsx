@@ -27,10 +27,9 @@ import matchService from '../../../services/match.service'
 import IMatch from '../../../models/IMatch'
 import casinoSlugs from '../../../utils/casino-slugs.json'
 import UserService from "../../../services/user.service";
+import authService from '../../../services/auth.service';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-
-
-
+import Login from '../../login/login';
 
 const Header = () => {
 // const isMobile = true
@@ -60,6 +59,10 @@ const Header = () => {
   const [isOpen, setIsOpen] = React.useState<any>(false)
   const [isOpenRule, setIsOpenRule] = React.useState<any>(false)
   const [getExposerEvent, setGetExposerEvent] = React.useState<any>([])
+  
+  const [showLoginModal, setShowLoginModal] = React.useState<boolean>(false);
+  const [isSignupModal, setIsSignupModal] = React.useState<boolean>(false);
+  const isAuthenticated = authService.isLoggedIn();
 
   // React.useEffect(() => {
   //   axios.get(`userMessage.json?v=${Date.now()}`).then((res: AxiosResponse) => {
@@ -90,7 +93,8 @@ const Header = () => {
   const logoutUser = (e: any) => {
     e.preventDefault()
     dispatch(logout())
-    navigate.go('/login')
+    // Redirect to home page instead of login page
+    navigate.go('/')
   }
 
   const onChangeBalExp = (e: ChangeEvent<HTMLInputElement>) => {
@@ -234,7 +238,7 @@ const Header = () => {
                 style={{ display: 'flex', alignItems: 'center'  }}
               >
                 <img 
-                  src='/imgs/image.png' 
+                  src='/imgs/reddyannalogo.png' 
                   className='logo-icon' 
                   style={{ height: '35px', width: 'auto' , marginLeft: isMobile ? "30px" : "80px"}}
                 />
@@ -250,277 +254,288 @@ const Header = () => {
               listStyle: 'none',
               gap: '12px'
             }}>
-              {/* Deposit/Withdraw Buttons */}
-             {!isMobile ? 
-             
-             <div className="w-100 px-2">
-  <div
-    className="d-flex gap-2"
-    style={{ width: '100%' , gap: "5px", }}
-  >
-    <CustomLink
-      to="/deposit"
-      className="btn btn-deposit flex-fill d-flex justify-content-center align-items-center"
-      style={{
-        background: "linear-gradient(180deg, #007b15, #138e00)",
-        color: '#fff',
-        border: "1px solid #fff",
-        borderRadius: '4px',
-        fontSize: '14px',
-        fontWeight: '900',
-        textTransform: 'uppercase',
-        textDecoration: 'none',
-        height: '42px'
-      }}
-    >
-      <img
-        src="/depositimg.webp"
-        alt=""
-        style={{ width: 18, height: 18, marginRight: 6 }}
-      />
-      Deposit
-    </CustomLink>
-
-    <CustomLink
-      to="/withdraw"
-      className="btn btn-withdraw flex-fill d-flex justify-content-center align-items-center"
-      style={{
-        background: "linear-gradient(180deg, #7b0000, #d10000)",
-        color: '#fff',
-        border: "1px solid #fff",
-        borderRadius: '4px',
-        fontSize: '14px',
-        fontWeight: '900',
-        textTransform: 'uppercase',
-        textDecoration: 'none',
-        height: '42px'
-      }}
-    >
-      <img
-        src="/withdrawimg.webp"
-        alt=""
-        style={{ width: 18, height: 18, marginRight: 6 }}
-      />
-      Withdraw
-    </CustomLink>
-  </div>
-</div> :   
-              
-              ""}
-
-              {/* Search Icon */}
-              {!isMobile ? (
+              {/* NOT AUTHENTICATED - Show Login/Signup Buttons */}
+              {!isAuthenticated ? (
                 <>
-                  <li style={{ listStyle: 'none', display: 'flex', alignItems: 'center', position: 'relative' }}>
-                    <AutocompleteComponent<IMatch>
-                      className={`search-input-show ${showAuto ? 'show' : ''}`}
-                      label={'Search'}
-                      optionKey={'name'}
-                      api={suggestion}
-                      onClick={onMatchClick}
-                    />
-                    <a
-                      href='#'
-                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                        e.preventDefault()
-                        setShowAuto(!showAuto)
-                      }}
-                      style={{ 
-                        color: '#fff', 
-                        fontSize: '20px', 
-                        marginLeft: '8px',
-                        textDecoration: 'none'
+                  <li style={{ listStyle: 'none' }}>
+                    <button 
+                      onClick={() => { setShowLoginModal(true); setIsSignupModal(false); }}
+                      style={{
+                        background: 'transparent',
+                        color: '#fff',
+                        border: '1px solid #fff',
+                        padding: '6px 16px',
+                        borderRadius: '4px',
+                        fontWeight: '600',
+                        fontSize: '13px',
+                        cursor: 'pointer'
                       }}
                     >
-                      <i className='fas fa-search' />
-                    </a>
+                      Login
+                    </button>
+                  </li>
+                  <li style={{ listStyle: 'none' }}>
+                    <button 
+                      onClick={() => { setShowLoginModal(true); setIsSignupModal(true); }}
+                      style={{
+                        background: '#ffeb3b',
+                        color: '#222',
+                        border: 'none',
+                        padding: '6px 16px',
+                        borderRadius: '4px',
+                        fontWeight: '700',
+                        fontSize: '13px',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      Sign up
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <>
+                {/* AUTHENTICATED - Show Full Header */}
+                  
+                  {/* Search Bar */}
+                  {!isMobile && (
+                    <li style={{ listStyle: 'none', display: 'flex', alignItems: 'center', position: 'relative' }}>
+                      <AutocompleteComponent<IMatch>
+                        className={`search-input-show ${showAuto ? 'show' : ''}`}
+                        label={'Search'}
+                        optionKey={'name'}
+                        api={suggestion}
+                        onClick={onMatchClick}
+                      />
+                      <a
+                        href='#'
+                        onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                          e.preventDefault()
+                          setShowAuto(!showAuto)
+                        }}
+                        style={{ 
+                          color: '#fff', 
+                          fontSize: '20px', 
+                          marginLeft: '8px',
+                          textDecoration: 'none'
+                        }}
+                      >
+                        <i className='fas fa-search' />
+                      </a>
+                    </li>
+                  )}
+
+                  {/* Login As / Date Time */}
+                  <li style={{ listStyle: 'none' }}>
+                    <div style={{ fontSize: '13px', color: '#fff' }}>
+                      <span>{new Date().toLocaleString()}</span>
+                    </div>
                   </li>
 
-                  {/* Rules Link */}
+                  {/* Balance and Exposure */}
+                  <li style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                    {!selectHideBal.balance ? (
+                      <div style={{ fontSize: '13px', color: '#fff', marginBottom: '2px' }}>
+                        <span>Balance: </span>
+                        <b style={{ color: '#fff' }}>{balance.balance?.toFixed(2)}</b>
+                      </div>
+                    ) : null}
+                    {!selectHideBal.exposer ? (
+                      <div style={{ fontSize: '13px', color: '#fff' }}>
+                        <a 
+                          href='#' 
+                          onClick={getExposer}
+                          style={{ color: '#fff', textDecoration: 'none' }}
+                        >
+                          <span>Exp: </span>
+                          <b>{balance.exposer > 0 ? balance.exposer?.toFixed(2) : 0}</b>
+                        </a>
+                      </div>
+                    ) : null}
+                  </li>
+
+                  {/* Check Bonuses */}
                   <li style={{ listStyle: 'none' }}>
                     <a
                       href='#'
-                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                        e.preventDefault()
-                        setIsOpenRule(true)
-                      }}
                       style={{
-                        color: '#fff',
-                        fontSize: '14px',
+                        color: '#ffeb3b',
+                        fontSize: '13px',
                         fontWeight: '600',
                         textDecoration: 'none',
                         textTransform: 'uppercase'
                       }}
                     >
-                      Rules
+                      <i className='fas fa-gift' style={{ marginRight: '4px' }}></i>
+                      Bonuses
                     </a>
+                  </li>
+
+                  {/* Deposit Button */}
+                  <li style={{ listStyle: 'none' }}>
+                    <CustomLink
+                      to="/deposit"
+                      style={{
+                        background: "linear-gradient(180deg, #007b15, #138e00)",
+                        color: '#fff',
+                        border: "none",
+                        padding: '8px 16px',
+                        borderRadius: '4px',
+                        fontSize: '13px',
+                        fontWeight: '700',
+                        textTransform: 'uppercase',
+                        textDecoration: 'none',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                      }}
+                    >
+                      <img src="/depositimg.webp" alt="" style={{ width: 16, height: 16 }} />
+                      Deposit
+                    </CustomLink>
+                  </li>
+
+                  {/* Withdrawal Button */}
+                  <li style={{ listStyle: 'none' }}>
+                    <CustomLink
+                      to="/withdraw"
+                      style={{
+                        background: "linear-gradient(180deg, #7b0000, #d10000)",
+                        color: '#fff',
+                        border: "none",
+                        padding: '8px 16px',
+                        borderRadius: '4px',
+                        fontSize: '13px',
+                        fontWeight: '700',
+                        textTransform: 'uppercase',
+                        textDecoration: 'none',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                      }}
+                    >
+                      <img src="/withdrawimg.webp" alt="" style={{ width: 16, height: 16 }} />
+                      Withdraw
+                    </CustomLink>
+                  </li>
+
+                  {/* Bell Icon */}
+                  <li style={{ listStyle: 'none' }}>
+                    <a
+                      href='#'
+                      style={{ 
+                        color: '#fff', 
+                        fontSize: '18px',
+                        textDecoration: 'none',
+                        position: 'relative'
+                      }}
+                    >
+                      <i className='fas fa-bell' />
+                      <span style={{ 
+                        position: 'absolute', 
+                        top: '-5px', 
+                        right: '-5px',
+                        background: 'red',
+                        color: '#fff',
+                        fontSize: '10px',
+                        padding: '2px 5px',
+                        borderRadius: '50%',
+                        minWidth: '16px',
+                        textAlign: 'center'
+                      }}>3</span>
+                    </a>
+                  </li>
+
+                  {/* Account Button */}
+                  <li className='account' style={{ 
+                    listStyle: 'none', 
+                    position: 'relative',
+                    marginLeft: '8px'
+                  }}>
+                    <span
+                      style={{
+                        cursor: 'pointer',
+                        color: '#fff',
+                        fontSize: '14px',
+                        fontWeight: '600',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        background: '#2c2c2c',
+                        padding: '6px 12px',
+                        borderRadius: '4px'
+                      }}
+                      onClick={() => setShowMenu(!showMenu)}
+                    >
+                      <i className='fas fa-user-circle' style={{ fontSize: '18px' }} />
+                      {userState?.user?.username}
+                      <i className='fas fa-chevron-down' style={{ fontSize: '12px' }} />
+                    </span>
+                    {/* Dropdown Menu */}
+                    <ul ref={ref} style={{ 
+                      display: showMenu ? 'block' : 'none',
+                      position: 'absolute',
+                      top: '45px',
+                      right: '0',
+                      zIndex: 1000,
+                      minWidth: '220px',
+                      padding: '8px 0',
+                      margin: '0',
+                      fontSize: '14px',
+                      textAlign: 'left',
+                      backgroundColor: '#fff',
+                      border: '1px solid rgba(0, 0, 0, 0.1)',
+                      borderRadius: '6px',
+                      boxShadow: '0 8px 16px rgba(0, 0, 0, 0.2)',
+                      listStyle: 'none'
+                    }}>
+                      <li style={{ padding: '10px 15px', borderBottom: '1px solid #f0f0f0' }}>
+                        <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>Logged in as</div>
+                        <div style={{ fontWeight: '600', color: '#333' }}>{userState?.user?.username}</div>
+                      </li>
+                      <li style={{ padding: '8px 15px' }}>
+                        <CustomLink onClick={() => closeMenu()} to='/match/in-play' style={{ color: '#333', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className='fas fa-home' style={{ width: '16px' }}></i>
+                          Home
+                        </CustomLink>
+                      </li>
+                      <li style={{ padding: '8px 15px' }}>
+                        <CustomLink onClick={() => closeMenu()} to='/accountstatement' style={{ color: '#333', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className='fas fa-file-alt' style={{ width: '16px' }}></i>
+                          Account Statement
+                        </CustomLink>
+                      </li>
+                      <li style={{ padding: '8px 15px' }}>
+                        <CustomLink onClick={() => closeMenu()} to='/bethistory' style={{ color: '#333', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className='fas fa-history' style={{ width: '16px' }}></i>
+                          Bet History
+                        </CustomLink>
+                      </li>
+                      <li style={{ padding: '8px 15px' }}>
+                        <CustomLink onClick={() => closeMenu()} to='/profitloss' style={{ color: '#333', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className='fas fa-chart-line' style={{ width: '16px' }}></i>
+                          Profit Loss
+                        </CustomLink>
+                      </li>
+                      <li style={{ padding: '8px 15px' }}>
+                        <CustomLink onClick={() => closeMenu()} to='/changepassword' style={{ color: '#333', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className='fas fa-key' style={{ width: '16px' }}></i>
+                          Change Password
+                        </CustomLink>
+                      </li>
+                      <li style={{ borderTop: '2px solid #f0f0f0', marginTop: '8px', padding: '8px 15px' }}>
+                        <a
+                          onClick={logoutUser}
+                          href={'#'}
+                          style={{ fontWeight: '600', color: '#e74c3c', textTransform: 'uppercase', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
+                        >
+                          <i className='fas fa-sign-out-alt' style={{ width: '16px' }}></i>
+                          Logout
+                        </a>
+                      </li>
+                    </ul>
                   </li>
                 </>
-              ) : null}
-
-
-              {/* Balance and Exposure */}
-              <li style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                {!isMobile && !selectHideBal.balance ? (
-                  <div style={{ fontSize: '13px', color: '#fff', marginBottom: '2px' }}>
-                    <span>Balance: </span>
-                    <b style={{ color: '#fff' }}>{balance.balance?.toFixed(2)}</b>
-                  </div>
-                ) : null}
-                {!selectHideBal.exposer ? (
-                  <div style={{ fontSize: '13px', color: '#fff' }}>
-                    <a 
-                      href='#' 
-                      onClick={getExposer}
-                      style={{ color: '#fff', textDecoration: 'none' }}
-                    >
-                      <span>Exp: </span>
-                      <b>{balance.exposer > 0 ? balance.exposer?.toFixed(2) : 0}</b>
-                    </a>
-                  </div>
-                ) : null}
-              </li>
-
-              {/* User Account Dropdown */}
-              <li className='account' style={{ 
-                listStyle: 'none', 
-                position: 'relative',
-                marginLeft: '8px'
-              }}>
-                {isMobile && !selectHideBal.balance ? (
-                  <div style={{ color: '#fff', fontSize: '13px' }}>
-                    <i className='fa fa-university' aria-hidden='true' style={{ marginRight: '4px' }}></i>
-                    <span>{balance.balance?.toFixed(2)}</span>
-                  </div>
-                ) : null}
-                <span
-                  style={{
-                    cursor: 'pointer',
-                    color: '#fff',
-                    fontSize: '14px',
-                    fontWeight: '600',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
-                  onClick={() => setShowMenu(!showMenu)}
-                >
-                  {userState?.user?.username}
-                  <i className='fas fa-chevron-down' style={{ fontSize: '12px' }} />
-                </span>
-                {/* Dropdown Menu */}
-                <ul ref={ref} style={{ 
-                  display: showMenu ? 'block' : 'none',
-                  position: 'absolute',
-                  top: '40px',
-                  right: '0',
-                  zIndex: 1000,
-                  minWidth: '200px',
-                  padding: '5px 0',
-                  margin: '5px 0',
-                  fontSize: '14px',
-                  textAlign: 'left',
-                  backgroundColor: '#fff',
-                  border: '1px solid rgba(0, 0, 0, 0.15)',
-                  borderRadius: '4px',
-                  boxShadow: '0 6px 12px rgba(0, 0, 0, 0.175)',
-                  listStyle: 'none'
-                }}>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/match/in-play' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Home
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/accountstatement' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Account Statement
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/depositstatement' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Deposit Statement
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/withdrawstatement' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Withdraw Statement
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/profitloss' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Profit Loss Report
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/bethistory' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Bet History
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/unsettledbet' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Unsettled Bet
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/casino/result' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Casino Report History
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/button-values' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Set Button Values
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/settings/security-auth' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Security Auth Verification
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/changepassword' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Change Password
-                    </CustomLink>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <label style={{ margin: '0', display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                      <input
-                        type={'checkbox'}
-                        name={'balance'}
-                        checked={hideExpBal.balance || false}
-                        onChange={onChangeBalExp}
-                        style={{ marginRight: '8px' }}
-                      />
-                      Balance
-                    </label>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <label style={{ margin: '0', display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                      <input
-                        type={'checkbox'}
-                        name={'exposer'}
-                        checked={hideExpBal.exposer || false}
-                        onChange={onChangeBalExp}
-                        style={{ marginRight: '8px' }}
-                      />
-                      Exposer
-                    </label>
-                  </li>
-                  <li style={{ padding: '6px 12px' }}>
-                    <CustomLink onClick={() => closeMenu()} to='/rules' style={{ color: '#212529', textDecoration: 'none', display: 'block' }}>
-                      Rules
-                    </CustomLink>
-                  </li>
-                  <li style={{ borderTop: '1px solid #ccc', padding: '6px 12px' }}>
-                    <a
-                      onClick={logoutUser}
-                      href={'#'}
-                      style={{ fontWeight: 'bold', color: 'red', textTransform: 'uppercase', textDecoration: 'none', display: 'block' }}
-                    >
-                      Signout
-                    </a>
-                  </li>
-                </ul>
-              </li>
+              )}
             </ul>
 
             {/* WhatsApp Support Button - Fixed Position */}
@@ -550,62 +565,8 @@ const Header = () => {
     animation: 'simple-scale 1s linear 1s infinite alternate',
   }}
 />
-
             </button>
           </div>
-
-       { isMobile ?   <div className="w-100 px-2">
-  <div
-    className="d-flex gap-2"
-    style={{ width: '100%' , gap: "5px", }}
-  >
-    <CustomLink
-      to="/deposit"
-      className="btn btn-deposit flex-fill d-flex justify-content-center align-items-center"
-      style={{
-        background: "linear-gradient(180deg, #007b15, #138e00)",
-        color: '#fff',
-        border: "1px solid #fff",
-        borderRadius: '4px',
-        fontSize: '14px',
-        fontWeight: '900',
-        textTransform: 'uppercase',
-        textDecoration: 'none',
-        height: '42px'
-      }}
-    >
-      <img
-        src="/depositimg.webp"
-        alt=""
-        style={{ width: 18, height: 18, marginRight: 6 }}
-      />
-      Deposit
-    </CustomLink>
-
-    <CustomLink
-      to="/withdraw"
-      className="btn btn-withdraw flex-fill d-flex justify-content-center align-items-center"
-      style={{
-        background: "linear-gradient(180deg, #7b0000, #d10000)",
-        color: '#fff',
-        border: "1px solid #fff",
-        borderRadius: '4px',
-        fontSize: '14px',
-        fontWeight: '900',
-        textTransform: 'uppercase',
-        textDecoration: 'none',
-        height: '42px'
-      }}
-    >
-      <img
-        src="/withdrawimg.webp"
-        alt=""
-        style={{ width: 18, height: 18, marginRight: 6 }}
-      />
-      Withdraw
-    </CustomLink>
-  </div>
-</div> : ""}
 
 
           
@@ -618,6 +579,13 @@ const Header = () => {
       </div>
       <div />
       <div className='modal-market' />
+
+      {showLoginModal && (
+        <Login 
+          onClose={() => setShowLoginModal(false)} 
+          isSignupInitial={isSignupModal} 
+        />
+      )}
     
       <ReactModal
         isOpen={isOpen}
@@ -717,7 +685,7 @@ const Header = () => {
         ☰
       </div>
       <CustomLink to="/match/4/in-play" className="navbar-brand ml-1">
-        <img src="/imgs/image.png" alt="logo" style={{ height: 20 }} />
+        <img src="/imgs/reddyannalogo.png" alt="logo" style={{ height: 20 }} />
       </CustomLink>
     </div>
 
@@ -747,7 +715,7 @@ const Header = () => {
   {/* Header */}
   <div className="d-flex justify-content-between align-items-center px-2 py-2 border-bottom bg-theme">
     <div className="d-flex align-items-center " style={{gap:"8px"}}>
-      <img src="/imgs/image.png" alt="logo" style={{ height: 25 }} />
+      <img src="/imgs/reddyannalogo.png" alt="logo" style={{ height: 25 }} />
     </div>
     <div  onClick={() => setShowSideB(!showSideB)} style={{ cursor: "pointer", color:"white" }}>✕</div>
   </div>
@@ -905,46 +873,69 @@ const Header = () => {
         </span>
       </button>
 
-        <CustomLink to={"/deposit"}
-  className="d-flex align-items-center justify-content-center fw-bold"
-  style={{
-    gap: "4px",
-    padding: "0 8px",
-    borderRadius: "50px",
-    minHeight: "28px",
-    background: "#ffffff", // bg-accordionHeader ka approx color
-    border: "none",
-    cursor: "pointer",
-    whiteSpace: "nowrap",
-    fontSize: "11px",
-    color: "#000000",
-  }}
-  onMouseDown={(e) => (e.currentTarget.style.opacity = "0.7")}
-  onMouseUp={(e) => (e.currentTarget.style.opacity = "1")}
->
-  Deposit
-</CustomLink>
+      {!isAuthenticated ? (
+        <>
+          <button
+            onClick={() => { setShowLoginModal(true); setIsSignupModal(false); }}
+            className="d-flex align-items-center justify-content-center fw-bold"
+            style={{
+              gap: "4px",
+              padding: "0 8px",
+              borderRadius: "50px",
+              minHeight: "28px",
+              background: "#ffffff",
+              border: "none",
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+              fontSize: "11px",
+              color: "#000000",
+            }}
+            onMouseDown={(e) => (e.currentTarget.style.opacity = "0.7")}
+            onMouseUp={(e) => (e.currentTarget.style.opacity = "1")}
+          >
+            Login
+          </button>
 
-      <button
-  className="d-flex align-items-center justify-content-center text-white fw-bold"
-  style={{
-    gap: "4px",
-    padding: "0 8px",
-    borderRadius: "50px",
-    minHeight: "28px",
-    background: "#2c4f58", // bg-accordionHeader ka approx color
-    border: "none",
-    cursor: "pointer",
-    whiteSpace: "nowrap",
-  }}
-  onMouseDown={(e) => (e.currentTarget.style.opacity = "0.7")}
-  onMouseUp={(e) => (e.currentTarget.style.opacity = "1")}
- onClick={() => setShowMenu(!showMenu)}
->
-  <span style={{ fontSize: "11px" }}>₹ 0.00</span>
-
-  <i className="fas fa-user" style={{ fontSize: "12px" }}></i>
-</button>
+          <button
+            onClick={() => { setShowLoginModal(true); setIsSignupModal(true); }}
+            className="d-flex align-items-center justify-content-center text-white fw-bold"
+            style={{
+              gap: "4px",
+              padding: "0 8px",
+              borderRadius: "50px",
+              minHeight: "28px",
+              background: "#2c4f58",
+              border: "none",
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+            onMouseDown={(e) => (e.currentTarget.style.opacity = "0.7")}
+            onMouseUp={(e) => (e.currentTarget.style.opacity = "1")}
+          >
+            <span style={{ fontSize: "11px" }}>Sign up</span>
+          </button>
+        </>
+      ) : (
+        <button
+          className="d-flex align-items-center justify-content-center text-white fw-bold"
+          style={{
+            gap: "4px",
+            padding: "0 12px",
+            borderRadius: "50px",
+            minHeight: "28px",
+            background: "#2c4f58",
+            border: "none",
+            cursor: "pointer",
+            whiteSpace: "nowrap",
+          }}
+          onMouseDown={(e) => (e.currentTarget.style.opacity = "0.7")}
+          onMouseUp={(e) => (e.currentTarget.style.opacity = "1")}
+          onClick={() => setShowMenu(!showMenu)}
+        >
+          <span style={{ fontSize: "13px" }}>Account</span>
+          <i className="fas fa-chevron-down ms-1" style={{ fontSize: "10px" }}></i>
+        </button>
+      )}
 
     <ul ref={ref} style={{ 
                   display: showMenu ? 'block' : 'none',
@@ -1144,28 +1135,7 @@ const Header = () => {
                   </li>
                 </ul>
 
-      {/* User Dropdown */}
-     {!isMobile && <div className="dropdown">
-        <button
-          className="btn btn-outline-light btn-sm dropdown-toggle"
-          onClick={() => setShowMenu(!showMenu)}
-        >
-          {userState?.user?.username}
-        </button>
 
-        <ul className={`dropdown-menu dropdown-menu-end ${showMenu ? "show" : ""}`}>
-          <li><CustomLink className="dropdown-item" to="/match/in-play">Home</CustomLink></li>
-          <li><CustomLink className="dropdown-item" to="/accountstatement">Account Statement</CustomLink></li>
-          <li><CustomLink className="dropdown-item" to="/depositstatement">Deposit Statement</CustomLink></li>
-          <li><CustomLink className="dropdown-item" to="/withdrawstatement">Withdraw Statement</CustomLink></li>
-          <li><hr className="dropdown-divider" /></li>
-          <li>
-            <a className="dropdown-item text-danger" href="#" onClick={logoutUser}>
-              Logout
-            </a>
-          </li>
-        </ul>
-      </div>}
 
     </div>
   </div>
