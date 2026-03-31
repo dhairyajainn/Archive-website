@@ -146,61 +146,59 @@ const SideBar = () => {
 
 <div className="sidebar-menu ml-2">
 
-  <div className="menu-item">
+  <CustomLink to="/match/4" className="menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
     <div style={{gap:"12px"}} className="d-flex align-items-center  px-3 py-3">
       <img src="https://www.reddy888.com/assets/cricket-sidebar-icon-C5omyrdc.svg" className="menu-icon" />
       <span>Cricket</span>
     </div>
-  </div>
+  </CustomLink>
 
-  <div className="menu-item">
+  <CustomLink to="/match/1" className="menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
     <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">
       <img src="https://www.reddy888.com/assets/football-sidebar-icon-C_dnYWzd.svg" className="menu-icon" />
       <span>Football</span>
     </div>
-  </div>
+  </CustomLink>
 
-  <div className="menu-item">
+  <CustomLink to="/match/2" className="menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
     <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">
       <img src="/imgs/tenis.svg" className="menu-icon" />
       <span>Tennis</span>
     </div>
-  </div>
+  </CustomLink>
 
-  <div className="menu-item">
-    <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">
-      <img src="/assets/basketball.svg" className="menu-icon" />
-      <span>Basketball</span>
-    </div>
-  </div>
+  {/* Casino Section */}
+  <div className="menu-header px-3 py-2 mt-2" style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase' }}>Casinos</div>
 
-  <div className="menu-item">
+  <CustomLink to="/casino-list-int/19" className="menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
     <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">
-      <img src="/assets/baseball.svg" className="menu-icon" />
-      <span>Baseball</span>
+      <img src="https://www.reddy888.com/assets/spribe-BsCYpKXd.webp" className="menu-icon" style={{ borderRadius: '4px' }} />
+      <span>Aviator</span>
     </div>
-  </div>
+  </CustomLink>
 
-  <div className="menu-item">
+  <CustomLink to="/casino-list-int/22" className="menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
     <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">
-      <img src="/assets/ice.svg" className="menu-icon" />
-      <span>Ice Hockey</span>
+      <img src="https://www.reddy888.com/assets/mac88-gaming-zwaLeLHC.webp" className="menu-icon" style={{ borderRadius: '4px' }} />
+      <span>Mac88</span>
     </div>
-  </div>
+  </CustomLink>
 
-  <div className="menu-item">
+  <CustomLink to="/casino-list-int/20" className="menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
     <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">
-      <img src="/assets/volleyball.svg" className="menu-icon" />
-      <span>Volleyball</span>
+      <img src="https://www.reddy888.com/assets/evolution-DpufiSUb.webp" className="menu-icon" style={{ borderRadius: '4px' }} />
+      <span>Evolution</span>
     </div>
-  </div>
+  </CustomLink>
 
-  <div className="menu-item">
+  <CustomLink to="/casino-list-int/19" className="menu-item" style={{ textDecoration: 'none', color: 'inherit' }}>
     <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">
-      <img src="/assets/kabaddi.svg" className="menu-icon" />
-      <span>Kabaddi</span>
+      <img src="https://www.reddy888.com/assets/spribe-BsCYpKXd.webp" className="menu-icon" style={{ borderRadius: '4px' }} />
+      <span>Spribe</span>
     </div>
-  </div>
+  </CustomLink>
+
+
 
   <div className="menu-item">
     <div style={{gap:"12px"}} className="d-flex align-items-center gap-3 px-3 py-3">

@@ -93,7 +93,7 @@ export const fancyApi = axios.create({
 })
 fancyApi.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    store.dispatch(setLoader(true))
+    // store.dispatch(setLoader(true))
     // Do something before request is sent
     const token = authService.getToken()
     config.headers.Authorization = token ? `Bearer ${token}` : ''

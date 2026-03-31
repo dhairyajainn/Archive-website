@@ -264,6 +264,8 @@ type MarketData = {
   stake: IUserBetStake
 }
 
+
+
 const Odds = () => {
   const [marketDataList, setMarketDataList] = React.useState<MarketData>({} as MarketData)
   const [t10Channel, setT10Chanel] = React.useState<any>()
@@ -274,6 +276,9 @@ const Odds = () => {
   const dispatch = useDispatch()
   const selectFancyT = useAppSelector(selectFancyType)
   const initApp = useAppSelector(selectInitApp)
+
+
+  // console.log("I am here in this page")
 
   const { socketUser } = useWebsocketUser()
   // React.useEffect(()=>{

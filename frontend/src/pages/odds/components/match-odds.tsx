@@ -151,28 +151,39 @@ class MatchOdds extends React.PureComponent<
             if (!setVisibleMarketStatus) return null
             return (
               <div key={market._id}>
-                <div className='market-title mt-1'>
-                  {market.marketName}
-                  <a
-                    href='#Bookmaker-market'
-                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                      e.preventDefault()
-                      this.props.setRules({
-                        open: true,
-                        type: market.oddsType === OddsType.BM ? 'Bookmaker' : market.oddsType,
-                      })
-                    }}
-                    className='m-r-5 game-rules-icon'
-                  >
-                    <span>
-                      <i className='fa fa-info-circle float-right' />
-                    </span>
-                  </a>
-                  <span className='float-right m-r-10'>
-                    Maximum Bet <span>{this.offplaylimit(market)}</span>
+                <div className='market-title mt-2' style={{
+                  background: '#2c4f58',
+                  color: '#fff',
+                  padding: '8px 15px',
+                  borderRadius: '4px 4px 0 0',
+                  fontWeight: '700',
+                  fontSize: '14px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center'
+                }}>
+                  <div>
+                    {market.marketName}
+                    <a
+                      href='#Bookmaker-market'
+                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                        e.preventDefault()
+                        this.props.setRules({
+                          open: true,
+                          type: market.oddsType === OddsType.BM ? 'Bookmaker' : market.oddsType,
+                        })
+                      }}
+                      className='ms-2'
+                      style={{ color: '#ffeb3b' }}
+                    >
+                      <i className='fa fa-info-circle' />
+                    </a>
+                  </div>
+                  <span style={{ fontSize: '11px', opacity: '0.9' }}>
+                    Max Bet: <span className="fw-bold">{this.offplaylimit(market)}</span>
                   </span>
                 </div>
-                <div className='table-header'>
+                <div className='table-header' style={{ background: '#f8f9fa', borderBottom: '1px solid #dee2e6' }}>
                   <div className={`float-left country-name ${classforheadingfirst} min-max`}>
                     <b />
                   </div>
@@ -186,10 +197,10 @@ class MatchOdds extends React.PureComponent<
                     ''
                   )}
 
-                  <div className={`back ${classforheading} float-left text-center`}>
+                  <div className={`back ${classforheading} float-left text-center`} style={{ background: '#72bbef', color: '#fff', fontSize: '12px', padding: '4px 0' }}>
                     <b>BACK</b>
                   </div>
-                  <div className={`lay ${classforheading} float-left text-center`}>
+                  <div className={`lay ${classforheading} float-left text-center`} style={{ background: '#faa9c6', color: '#fff', fontSize: '12px', padding: '4px 0' }}>
                     <b>LAY</b>
                   </div>
                   {!isMobile ? (

@@ -22,73 +22,62 @@ import { BetController } from '../controllers/BetController'
 import SportsController from '../controllers/SportsController'
 import { DepositWithdrawRoutes } from './deposit-withdraw'
 // import { CallbackRoutes } from './intcasino'
-import {CasCallbackController} from '../controllers/Icasino'
+import { CasCallbackController } from '../controllers/Icasino'
 
 const router = express.Router()
+
+const authController = new AuthController()
+const casinoController = new CasinoController()
+const fancyController = new FancyController()
+const matchController = new MatchController()
+const betController = new BetController()
+const sportsController = new SportsController()
 
 router.get('/api/t10', function (req, res) {
   const { id } = req.query
   return res.send(`<iframe src='https://alpha-n.qnsports.live/route/rih.php?id=${id}'></iframe>`)
 })
 
-router.post('/api/login', new AuthController().login)
-router.post('/api/login-admin', new AuthController().loginAdmin)
-router.get(
-  '/api/setResult/:casinoType/:beforeResultSet?/:matchId?',
-  new CasinoController().setResult,
+// 1. PUBLIC ROUTES
+router.post('/api/login', authController.login)
+router.post('/api/login-admin', authController.loginAdmin)
+router.post(
+  '/api/public-register',
+  authController.publicSignUp,
 )
-router.get('/api/setResultByCron', new CasinoController().setResultByCron)
-router.get('/api/setResultByTimePeriod', new CasinoController().setResultByTimePeriod)
-router.post('/api/save-casino-match', new CasinoController().saveCasinoMatchData)
+router.get('/api/setResult/:casinoType/:beforeResultSet?/:matchId?', casinoController.setResult)
+router.get('/api/setResultByCron', casinoController.setResultByCron)
+router.get('/api/setResultByTimePeriod', casinoController.setResultByTimePeriod)
+router.post('/api/save-casino-match', casinoController.saveCasinoMatchData)
+router.get('/api/result-fancy-no-token', fancyController.declarefancyresult)
+router.get('/api/active-fancies', fancyController.activeFancies)
+router.get('/api/result-fancy', fancyController.declarefancyresult)
+router.get('/api/result-market-auto', fancyController.declaremarketresultAuto)
+router.get('/api/result-market-fancy-auto', fancyController.setT10FancyResult)
+router.get('/api/get-business-fancy-list', betController.fancybetListSelection)
+router.post('/api/update-fancy-result', fancyController.updatefancyresultapi)
+router.post('/api/get-balance', new CasCallbackController().getbalance)
+router.post('/api/get-bet-request', new CasCallbackController().getBetrequest)
+router.post('/api/get-rollback-request', new CasCallbackController().getrollback)
+router.post('/api/get-win-request', new CasCallbackController().getCreditRequest)
+router.get('/api/resync_bookmaker_id', sportsController.saveMatchResyncCron)
 
-router.get('/api/result-fancy-no-token', new FancyController().declarefancyresult)
-router.post('/api/sh', function (req, res) {
-  console.log(req.params, req.body, req.query)
-  return res.json({ helloworld: true })
-})
-router.get('/api/set-market-result-by-cron', new MatchController().setResultApi)
- router.get(
-      '/api/active-fancies',
-     
-      new FancyController().activeFancies,
-    )
- router.get(
-      '/api/result-fancy',
-     
-      new FancyController().declarefancyresult,
-    )
-
-router.get('/api/result-market-auto', new FancyController().declaremarketresultAuto)
-router.get('/api/result-market-fancy-auto', new FancyController().setT10FancyResult)
-
-router.get('/api/get-business-fancy-list', new BetController().fancybetListSelection)
-router.post('/api/update-fancy-result', new FancyController().updatefancyresultapi)
-router.post('/api/get-balance',new CasCallbackController().getbalance)
-  router.post('/api/get-bet-request', new CasCallbackController().getBetrequest)
-  router.post('/api/get-rollback-request', new CasCallbackController().getrollback)
-   router.post('/api/get-win-request', new CasCallbackController().getCreditRequest)
-
-router.get('/api/resync_bookmaker_id', new SportsController().saveMatchResyncCron)
-router.use('/api', new T10ResultRoutes().router)
-router.use('/api', new SportRoutes().router)
-// router.use('/api/callback', new CallbackRoutes().router)
-
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new UserRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new TodoRoutes().router)
-
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new UserStakeRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new BetRoute().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new MatchRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new MarketRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new FancyRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new AccountRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new SportSettingsRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new UserBookRoutes().router)
-router.use('/api', Passport.authenticateJWT, Http.maintenance, new DepositWithdrawRoutes().router)
-
-// router.get("/", (req: Request, res: Response) => {
-//   return res.json({ helloWorld: "Hello World" });
-// });
+// 2. PROTECTED ROUTES (Middleware applied only below this point)
+router.use('/api', Passport.authenticateJWT, Http.maintenance, [
+  new UserRoutes().router,
+  new TodoRoutes().router,
+  new UserStakeRoutes().router,
+  new BetRoute().router,
+  new MatchRoutes().router,
+  new MarketRoutes().router,
+  new FancyRoutes().router,
+  new AccountRoutes().router,
+  new SportSettingsRoutes().router,
+  new UserBookRoutes().router,
+  new DepositWithdrawRoutes().router,
+  new T10ResultRoutes().router,
+  new SportRoutes().router,
+])
 
 router.get('/*', (req: Request, res: Response) => {
   return res.sendFile(path.join(__dirname, '../../public', 'index.html'))

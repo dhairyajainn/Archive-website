@@ -43,3 +43,15 @@ export const getUserInfoAction = createAsyncThunk(
     return rejectWithValue('Token not exist')
   },
 )
+
+export const registerAction = createAsyncThunk(
+  'user/register',
+  async (user: any, { rejectWithValue }) => {
+    return authService
+      .register(user)
+      .then((res: any) => res.data)
+      .catch((e: any) => {
+        return rejectWithValue(e.response.data.message)
+      })
+  },
+)

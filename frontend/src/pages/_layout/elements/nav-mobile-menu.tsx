@@ -26,31 +26,25 @@ const NavMobileMenu = (props: any) => {
       </div>
       {isMobile && !location.pathname.includes('/odds') && !location.pathname.includes('/casino') && <ul className='list-unstyled navbarnav'>
         <li className={'nav-item'}>
-          <CustomLink
-            className={location.pathname.includes('in-play') ? 'active' : ''}
-            to='/match/4/in-play'
-          >
-            In-play
-          </CustomLink>
+          <CustomLink to='/match/4'>Cricket</CustomLink>
         </li>
         <li className={'nav-item'}>
-          <CustomLink
-            className={location.pathname.includes('sports') ? 'active' : ''}
-            to='/match/4/sports'
-          >
-            Sports
-          </CustomLink>
+          <CustomLink to='/match/1'>Football</CustomLink>
         </li>
         <li className={'nav-item'}>
-          <CustomLink
-            className={location.pathname == '/casino-games' ? 'active' : ''}
-            to='/casino-games'
-          >
-            Casino + Slot
-          </CustomLink>
+          <CustomLink to='/match/2'>Tennis</CustomLink>
         </li>
-        <li className='nav-item'>
-          <CustomLink to='#'>Others</CustomLink>
+        <li className={'nav-item'}>
+          <CustomLink to='/casino-list-int/19'>Aviator</CustomLink>
+        </li>
+        <li className={'nav-item'}>
+          <CustomLink to='/casino-list-int/22'>Mac88</CustomLink>
+        </li>
+        <li className={'nav-item'}>
+          <CustomLink to='/casino-list-int/20'>Evolution</CustomLink>
+        </li>
+        <li className={'nav-item'}>
+          <CustomLink to='/casino-list-int/19'>Spribe</CustomLink>
         </li>
       </ul>}
     </div>

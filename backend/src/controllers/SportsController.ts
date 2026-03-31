@@ -1045,9 +1045,12 @@ class SportsController extends ApiController {
             })
             .flat()
         })
-        .catch((e) => console.log('error', e))
+        .catch((e) => {
+          console.log('error', e)
+          return []
+        })
 
-      return this.success(res, response, '')
+      return this.success(res, response || [], '')
     } catch (e: any) {
       return this.fail(res, e)
     }

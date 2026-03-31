@@ -23,27 +23,41 @@ const NavMenu = () => {
         </button>
         <div className='collapse navbar-collapse'>
           <ul className='list-unstyled navbar-nav'>
-            <li className='nav-item active'>
-              <CustomLink to={'/'} className='router-link-exact-active router-link-active'>
-                <b>Home</b>
+            <li className='nav-item'>
+              <CustomLink to={'/match/4'} className={`nav-link ${sportId == '4' ? 'active' : ''}`}>
+                <b>Cricket</b>
               </CustomLink>
             </li>
-            <li className='nav-item active'>
-              <CustomLink to={'/match/4/in-play'} className='router-link-exact-active router-link-active'>
-                <b>Inplay</b>
+            <li className='nav-item'>
+              <CustomLink to={'/match/1'} className={`nav-link ${sportId == '1' ? 'active' : ''}`}>
+                <b>Football</b>
               </CustomLink>
             </li>
-
-            {sportListState.sports.map((sport: ISport) => (
-              <li key={sport._id} className='nav-item'>
-                <CustomLink
-                  to={`/match/${sport.sportId}`}
-                  className={`nav-link ${sportId == sport.sportId ? 'router-link-active' : ''}`}
-                >
-                  {sport.name}
-                </CustomLink>
-              </li>
-            ))}
+            <li className='nav-item'>
+              <CustomLink to={'/match/2'} className={`nav-link ${sportId == '2' ? 'active' : ''}`}>
+                <b>Tennis</b>
+              </CustomLink>
+            </li>
+            <li className='nav-item'>
+              <CustomLink to={'/casino-list-int/19'} className='nav-link'>
+                <b>Aviator</b>
+              </CustomLink>
+            </li>
+            <li className='nav-item'>
+              <CustomLink to={'/casino-list-int/22'} className='nav-link'>
+                <b>Mac88</b>
+              </CustomLink>
+            </li>
+            <li className='nav-item'>
+              <CustomLink to={'/casino-list-int/20'} className='nav-link'>
+                <b>Evolution</b>
+              </CustomLink>
+            </li>
+            <li className='nav-item'>
+              <CustomLink to={'/casino-list-int/19'} className='nav-link'>
+                <b>Spribe</b>
+              </CustomLink>
+            </li>
           </ul>
         </div>
       </nav>

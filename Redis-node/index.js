@@ -381,7 +381,7 @@ const formattedFancyData = async () => {
     });
   };
 
-setInterval(getFancyDataApi,1000)
+setInterval(getFancyDataApi, 5000);
 
 // setInterval(MatchOddsData,1000)
 
@@ -428,11 +428,27 @@ const FancyResult = async () => {
   }
 };
 
-const getFancyList = async()=>{
- const res=  await axios.get('https://api.newdiamond365.com/api/get-business-fancy-list')
- console.log(res.data.data.list,"Fancy List is Here")
- FancyList = res.data?.data?.list
-}
+const getFancyList = async () => {
+  try {
+    const res = await axios.get('https://api.newdiamond365.com/api/get-business-fancy-list');
+
+    console.log(res.data?.data?.list, "Fancy List is Here");
+
+    FancyList = res.data?.data?.list || [];
+  } catch (error) {
+    console.error("❌ FancyList API Error:"); 
+
+    if (error.response) {
+      console.error("Status:", error.response.status);
+      console.error("Data:", error.response.data);
+    } else {
+      console.error("Message:", error.message);
+    }
+
+    // prevent crash + keep safe fallback
+    FancyList = [];
+  }
+};
 
 setInterval(getFancyList,1000*60);
 
@@ -457,7 +473,7 @@ setInterval(FancyResult,1000*60*2)
     // console.log("📤 Published:", payload);
 //   }, 3000);
 
-
+ 
 
 
 

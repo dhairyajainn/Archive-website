@@ -17,19 +17,13 @@ const MatchesPage = () => {
       seriesService
         .getSeriesWithMarket(sportId!)
         .then((res: AxiosResponse<any>) => {
-          const matchesList = res.data.data
+          const matchesList = res.data.data || []
           console.log("hello world",matchesList)
-        // console.log(matchsList,"matchList")
-          // .map((match: any): IMatch => {
-          //   return {
-          //     matchId: match.event.id,
-          //     matchDateTime: match.event.openDate,
-          //     name: match.event.name,
-          //     seriesId: match?.series?.id,
-          //     sportId,
-          //     active: match.checked ? true : false,
-          //   }
-          // })
+          
+          if (!Array.isArray(matchesList)) {
+            setMatches([])
+            return
+          }
 
           const sortedMatches = [...matchesList].sort((a, b) => {
             // Convert matchDateTime strings to Date objects for comparison

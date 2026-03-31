@@ -4,7 +4,7 @@
 :root {
   --text-primary: #08c;
   --text-secondary: #2d3e50;
-  --primary-bg: #fff;
+  --primary-bg: #eceaea;
   --secondary-bg: #000;
   --link-bg: #bbb;
   --grey-bg: #ccc;
@@ -57,6 +57,10 @@ body {
 .card-icon {
   font-family: CardCharacters !important;
   display: inline-block;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 #load {
@@ -1244,7 +1248,7 @@ footer {
 }
 
 .loginInner1 {
-  width: 350px;
+  width: 400px;
   margin: 2% auto;
 }
 
@@ -7011,7 +7015,7 @@ footer p {
   width: 100%;
   text-overflow: ellipsis;
   overflow: hidden;
-  animation: new-launch 1s linear infinite;
+  /* animation: new-launch 1s linear infinite; */
 }
 
 .favourite {
@@ -9167,9 +9171,9 @@ footer p {
 }
 .slot-iframe {
   position: fixed;
-  left: 260;
+  left: 0px;
   top: 100%;
-  width: calc(100% - 263px);
+  width: 100%;
   z-index: 10;
 }
 
@@ -9178,15 +9182,26 @@ footer p {
   height: calc(100% - 47px);
 }
 
+
+@keyframes simple-scale {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+
 .slot-iframe.show {
-  top: 125px;
+  top: 0px;
   transition: all 0.3s ease-out;
   -webkit-transition: all 0.3s ease-out;
   -moz-transition: all 0.3s ease-out;
   -ms-transition: all 0.3s ease-out;
   -o-transition: all 0.3s ease-out;
   z-index: 1000;
-  height: calc(100vh - 125px);
+  height: 100%;
 }
 
 .slot-iframe .slot-header,

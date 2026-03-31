@@ -7015,7 +7015,7 @@ footer p {
   width: 100%;
   text-overflow: ellipsis;
   overflow: hidden;
-  animation: new-launch 1s linear infinite;
+  /* animation: new-launch 1s linear infinite; */
 }
 
 .favourite {

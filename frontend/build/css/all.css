@@ -1,3 +1,141 @@
+/* Custom header overrides for exact match to image 2 */
+.header {
+  background: #000 !important;
+  color: #fff !important;
+  border-bottom: 4px solid #7c2df3 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.header-top {
+  height: 70px !important;
+  margin-top: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  background: #000 !important;
+  color: #fff !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+.logo img {
+  width: 220px !important;
+  height: 60px !important;
+  object-fit: contain !important;
+  margin-left: 60px !important;
+  margin-right: 30px !important;
+  vertical-align: middle !important;
+}
+
+@keyframes simple-scale {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+} 
+
+
+
+/* ================= FULL SCREEN LOADER ================= */
+.fullscreen-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loader Card */
+.loader-card {
+  background: rgba(20, 20, 20, 0.9);
+  padding: 30px 40px;
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(0, 255, 120, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Spinner */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top: 4px solid #00ff84;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Text */
+.loader-text {
+  margin-top: 15px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+.row-deposit-button .btn-deposit {
+  background: #43b864 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  padding: 8px 28px 8px 18px !important;
+  margin-right: 10px !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.row-deposit-button .btn-withdraw {
+  background: #b82c2c !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  padding: 8px 28px 8px 18px !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.profile-right-side {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  margin-right: 18px !important;
+}
+.ballance,
+.expose,
+.account {
+  margin-left: 18px !important;
+  margin-top: 0 !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+}
+.header-marquee {
+  background: #000 !important;
+  color: #fff !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #7c2df3 !important;
+  padding: 0 0 2px 0 !important;
+  margin-bottom: 0 !important;
+}
 /*!
  * Font Awesome Free 5.0.10 by @fontawesome - https://fontawesome.com
  * License - https://fontawesome.com/license (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)

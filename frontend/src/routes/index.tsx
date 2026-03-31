@@ -45,16 +45,7 @@ const Routers = () => {
       path: '/login',
       element: <AuthLayout />,
       children: [{ index: true, element: <Login /> }],
-      // children: [{ index: true, element: <Login2 /> }],
-
-    },
-    {
-      path: '/transaction-password',
-      element: <TransactionPassword />,
-    },
-    {
-      path: '/admin/transaction-password',
-      element: <TransactionPassword />,
+      // Direct login on home page with modal
     },
     {
       path: '/',

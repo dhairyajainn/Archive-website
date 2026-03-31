@@ -239,4 +239,52 @@ export class AuthController extends ApiController {
       return this.fail(res, e)
     }
   }
+
+  publicSignUp = async (req: Request, res: Response): Promise<any> => {
+    try {
+      const { username, password, phone } = req.body
+
+      const existingUser = await User.findOne({ username: { $regex: new RegExp(`^${username}$`, 'i') } })
+      if (existingUser) {
+        return this.fail(res, 'Username already exists!')
+      }
+
+      // Default parent for public signups (picking first admin)
+      const parentUser = await User.findOne({ role: RoleType.admin })
+      if (!parentUser) {
+        return this.fail(res, 'No admin found to assign as parent.')
+      }
+
+      const newUserParentStr = parentUser.parentStr ? [...parentUser.parentStr, parentUser._id] : [parentUser._id]
+
+      const newUser = new User({
+        username,
+        password,
+        phone,
+        role: RoleType.user,
+        level: parentUser.level + 1,
+        parentId: parentUser._id,
+        parentStr: newUserParentStr,
+        isLogin: true,
+        betLock: true,
+        changePassAndTxn: false,
+      })
+
+      await newUser.save()
+
+      // Initialize balance using lazy import or directly since model is in the same folder structure
+      const { Balance } = require('../models/Balance')
+      await Balance.create({
+        userId: newUser._id,
+        balance: 0,
+        exposer: 0,
+        profitLoss: 0,
+        mainBalance: 0,
+      })
+      
+      return this.success(res, { username: newUser.username }, 'Registration successful! Please login.')
+    } catch (e: any) {
+      return this.fail(res, e.message)
+    }
+  }
 }

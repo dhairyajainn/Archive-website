@@ -2,17 +2,19 @@ import { check } from 'express-validator'
 
 export const signupValidation = [
   check('username', 'Username is requied').not().isEmpty(),
-  // check("email", "Please include a valid email")
-  //   .isEmail()
-  //   .normalizeEmail({ gmail_remove_dots: true }),
   check('password', 'Password must be 6 or more characters').isLength({
     min: 6,
   }),
   check('role', 'Role is requied').not().isEmpty().isIn(['sadmin', 'smdl', 'mdl', 'dl', 'user']),
   check('parent', 'Parent is requied').not().isEmpty(),
-  // check('creditRefrences', 'Credit Refrences is requied').not().isEmpty(),
-  //check('exposerLimit', 'exposerLimit is requied').not().isEmpty(),
-  // check('transactionPassword', 'Transaction Password is required').not().isEmpty(),
+]
+
+export const publicSignupValidation = [
+  check('username', 'Username is required').not().isEmpty(),
+  check('password', 'Password must be 6 or more characters').isLength({
+    min: 6,
+  }),
+  check('phone', 'Mobile number is required').not().isEmpty(),
 ]
 
 export const passwordUpdateValidation = [

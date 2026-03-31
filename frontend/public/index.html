@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="ball.png">
   <meta name="viewport" content="width=device-width,  user-scalable=no" id="myViewport" />
   <meta name="csrf-token" content="HljdN1tbl0aANLN73sOfeBjeAmacWilrti5KHlPX" />
-  <title>Reddy888</title>
+  <title>Reddy Anna VIP</title>
   <link rel="stylesheet" href="%PUBLIC_URL%/css/all.css" />
   <link rel="stylesheet" type="text/css" href="%PUBLIC_URL%/css/bootstrap.min.css" />
   <link href="%PUBLIC_URL%/css/theme.css" rel="stylesheet" />
@@ -34,14 +34,14 @@
     addCss()
     let prevUrl = undefined
     setInterval(() => {
-      const currUrl = window.location.href
+      const currUrl = window.location.pathname
       if (currUrl != prevUrl) {
         prevUrl = currUrl
-        addCss()
+        addCss(currUrl)
       }
-    }, 60)
-    function addCss() {
-      var hostnName = window.location.href
+    }, 1000)
+    function addCss(hostnName) {
+      if (!hostnName) hostnName = window.location.pathname;
       if (hostnName.includes('admin')) {
         document.getElementById('user-styles').disabled = true
         document.getElementById('user-styles2').disabled = true

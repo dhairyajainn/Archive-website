@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkfair_react=self.webpackChunkfair_react||[]).push([[8719],{8719:e=>{e.exports=[]}}]);

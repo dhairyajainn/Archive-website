@@ -6,6 +6,7 @@ export type BalanceState = {
   changePassAndTxn: boolean
   rules: { open: boolean; type: string }
   initApp: { event: boolean }
+  showLogin: boolean
 }
 
 const initialState: BalanceState = {
@@ -13,6 +14,7 @@ const initialState: BalanceState = {
   changePassAndTxn: true,
   rules: { open: false, type: '' },
   initApp: { event: false },
+  showLogin: false,
 }
 
 const commonSlice = createSlice({
@@ -31,13 +33,17 @@ const commonSlice = createSlice({
     setInitApp: (state, action: PayloadAction<boolean>) => {
       state.initApp = { ...state.initApp, event: action.payload }
     },
+    setShowLogin: (state, action: PayloadAction<boolean>) => {
+      state.showLogin = action.payload
+    },
   },
 })
 
-export const { setLoader, setChangePassAndTxn, setRules, setInitApp } = commonSlice.actions
 export const selectLoader = (state: RootState) => state.commonReducer.loading
+export const selectInitApp = (state: RootState) => state.commonReducer.initApp
+export const selectShowLogin = (state: RootState) => state.commonReducer.showLogin
 export const selectChangePassAndTxn = (state: RootState) => state.commonReducer.changePassAndTxn
 export const selectRules = (state: RootState) => state.commonReducer.rules
-export const selectInitApp = (state: RootState) => state.commonReducer.initApp
+export const { setLoader, setChangePassAndTxn, setRules, setInitApp, setShowLogin } = commonSlice.actions
 
 export default commonSlice

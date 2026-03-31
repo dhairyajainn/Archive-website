@@ -11,6 +11,10 @@ class AuthService {
     localStorage.setItem('refreshToken', res.data.data.refreshToken)
     return res
   }
+  
+  async register(user: any) {
+    return await api.post('public-register', user)
+  }
 
   async loginAdmin(user: User) {
     const res = await api.post('login-admin', user)

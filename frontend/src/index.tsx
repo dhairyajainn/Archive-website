@@ -16,9 +16,7 @@ if (rootElement) {
   root.render(
     <Suspense
       fallback={
-        <div className='suspense-loading'>
-          <img src='/imgs/image.png' width={200} />
-        </div>
+        null
       }
     >
       <Provider store={store}>

@@ -1,0 +1,29 @@
+--- src/pages/_layout/elements/header.tsx
++++ src/pages/_layout/elements/header.tsx
+@@ -1134,23 +1134,6 @@
+                 </ul>
+ 
+-      {/* User Dropdown */}
+-     {!isMobile && <div className="dropdown">
+-        <button
+-          className="btn btn-outline-light btn-sm dropdown-toggle"
+-          onClick={() => setShowMenu(!showMenu)}
+-        >
+-          {userState?.user?.username}
+-        </button>
+-
+-        <ul className={`dropdown-menu dropdown-menu-end ${showMenu ? "show" : ""}`}>
+-          <li><CustomLink className="dropdown-item" to="/match/in-play">Home</CustomLink></li>
+-          <li><CustomLink className="dropdown-item" to="/accountstatement">Account Statement</CustomLink></li>
+-          <li><CustomLink className="dropdown-item" to="/depositstatement">Deposit Statement</CustomLink></li>
+-          <li><CustomLink className="dropdown-item" to="/withdrawstatement">Withdraw Statement</CustomLink></li>
+-          <li><hr className="dropdown-divider" /></li>
+-          <li>
+-            <a className="dropdown-item text-danger" href="#" onClick={logoutUser}>
+-              Logout
+-            </a>
+-          </li>
+-        </ul>
+-      </div>}
+-
+     </div>

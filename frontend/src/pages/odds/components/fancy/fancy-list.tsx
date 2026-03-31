@@ -26,8 +26,8 @@ export const FancyList = React.memo(
     const onBet = (isBack = false, market: any) => {
       if (userState.user.role !== RoleType.user) return false
 
-      if (market.BackPrice1 === 0 && isBack) return false
-      if (market.LayPrice1 === 0 && !isBack) return false
+      if (!market.BackPrice1 && isBack) return false
+      if (!market.LayPrice1 && !isBack) return false
 
       const ipAddress = authService.getIpAddress()
       dispatch(

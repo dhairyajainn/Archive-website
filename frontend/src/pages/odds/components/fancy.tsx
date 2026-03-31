@@ -251,14 +251,14 @@ class Fancy extends React.Component<
 
   fancyheader = (title: string) => {
     return (
-      <div className='table-header'>
+      <div className='table-header' style={{ background: '#f8f9fa', borderBottom: '1px solid #dee2e6' }}>
         <div className={`float-left ${isMobile ? 'bg-theme text-white' : ''} country-name box-6`}>
-          {isMobile ? title : ''}
+          {title}
         </div>
-        <div className={`${isMobile ? 'box-2' : 'box-1'} float-left lay text-center`}>
+        <div className={`${isMobile ? 'box-2' : 'box-1'} float-left lay text-center`} style={{ background: '#faa9c6', color: '#fff', fontSize: '12px', padding: '4px 0' }}>
           <b>No</b>
         </div>
-        <div className={`${isMobile ? 'box-2' : 'box-1'} float-left back text-center`}>
+        <div className={`${isMobile ? 'box-2' : 'box-1'} float-left back text-center`} style={{ background: '#72bbef', color: '#fff', fontSize: '12px', padding: '4px 0' }}>
           <b>Yes</b>
         </div>
         {!isMobile && <div className='box-2 float-left' />}
@@ -267,7 +267,7 @@ class Fancy extends React.Component<
   }
   render(): React.ReactNode {
     const { fancies, matchId, fancyUpdate } = this.state
-    const clsgrid = isMobile ? 'col-12' : 'col-6'
+    const clsgrid = 'col-12'
     const { fancyType } = this.props
 
     return (
@@ -281,24 +281,35 @@ class Fancy extends React.Component<
         >
           <div className={`${clsgrid}`} style={{ padding: isMobile ? '0px' : '' }}>
             <div>
-              {!isMobile  && fancies && Object.keys(fancies).length > 0 && (
-                 <div className='market-title mt-1'>
-           Session Market
-                  <a
-                    href='#'
-                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                      e.preventDefault()
-                      this.props.setRules({
-                        open: true,
-                        type: 'Fancy-Market-1',
-                      })
-                    }}
-                    className='m-r-5 game-rules-icon'
-                  >
-                    <span>
-                      <i className='fa fa-info-circle float-right' />
-                    </span>
-                  </a>
+              {!isMobile && fancies && Object.keys(fancies).length > 0 && (
+                <div className='market-title mt-2' style={{
+                  background: '#2c4f58',
+                  color: '#fff',
+                  padding: '8px 15px',
+                  borderRadius: '4px 4px 0 0',
+                  fontWeight: '700',
+                  fontSize: '14px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center'
+                }}>
+                  <div>
+                    Session Market
+                    <a
+                      href='#'
+                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                        e.preventDefault()
+                        this.props.setRules({
+                          open: true,
+                          type: 'Fancy-Market-1',
+                        })
+                      }}
+                      className='ms-2'
+                      style={{ color: '#ffeb3b' }}
+                    >
+                      <i className='fa fa-info-circle' />
+                    </a>
+                  </div>
                 </div>
               )}
               
@@ -313,7 +324,18 @@ class Fancy extends React.Component<
           <div className={`${clsgrid}`} style={{ padding: isMobile ? '0px' : '' }}>
             {fancies?.overBallNo?.length > 0 && (
               <div>
-                {!isMobile && <div className='market-title mt-1'>Over by Over Session Market</div>}
+                {!isMobile && (
+                  <div className='market-title mt-2' style={{
+                    background: '#2c4f58',
+                    color: '#fff',
+                    padding: '8px 15px',
+                    borderRadius: '4px 4px 0 0',
+                    fontWeight: '700',
+                    fontSize: '14px'
+                  }}>
+                    Over by Over Session Market
+                  </div>
+                )}
                 {this.fancyheader('Over by Over Session Market')}
                 {/* Over by over session here*/}
                 {fancies && <FancyList fancies={fancies.overBallNo} fancyUpdate={fancyUpdate} />}
@@ -321,7 +343,18 @@ class Fancy extends React.Component<
             )}
             {fancies?.ballRun?.length > 0 && (
               <div>
-                {!isMobile && <div className='market-title mt-1'>Ball by Ball Session Market</div>}
+                {!isMobile && (
+                  <div className='market-title mt-2' style={{
+                    background: '#2c4f58',
+                    color: '#fff',
+                    padding: '8px 15px',
+                    borderRadius: '4px 4px 0 0',
+                    fontWeight: '700',
+                    fontSize: '14px'
+                  }}>
+                    Ball by Ball Session Market
+                  </div>
+                )}
                 {this.fancyheader('Ball by Ball Session Market')}
 
                 {/* Ball by Ball Session here*/}

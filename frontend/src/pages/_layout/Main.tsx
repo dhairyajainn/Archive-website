@@ -44,7 +44,7 @@ const Main = () => {
   React.useEffect(() => {
     const auth = authService.isLoggedIn()
     if (!auth) {
-      return navigate.go('/login')
+      return // navigate.go('/login')
     }
     const rolesWithOutUser = JSON.parse(JSON.stringify(RoleType))
     delete rolesWithOutUser.user

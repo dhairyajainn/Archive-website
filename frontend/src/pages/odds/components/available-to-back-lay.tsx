@@ -28,7 +28,7 @@ export const AvailableToBackLay = React.memo(({ selections, market, runner }: Pr
   const onBet = (isBack = false, back: { price: number; size: number }) => {
     const ipAddress = authService.getIpAddress()
     if (market.oddsType == OddsType.BM && back.size == 0) return
-    if (back.price > 0 && back.size && userState.user.role === RoleType.user) {
+    if (back.price > 0 && userState.user.role === RoleType.user) {
       dispatch(
         betPopup({
           isOpen: true,

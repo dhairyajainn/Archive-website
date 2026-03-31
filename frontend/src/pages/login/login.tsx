@@ -1,7 +1,7 @@
 import React from "react";
 import User from "../../models/User";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { loginAction } from "../../redux/actions/login/login.action";
+import { loginAction, registerAction } from "../../redux/actions/login/login.action";
 import { selectUserData } from "../../redux/actions/login/loginSlice";
 import { useWebsocketUser } from "../../context/webSocketUser";
 import { useNavigateCustom } from "../_layout/elements/custom-link";
@@ -9,7 +9,12 @@ import { isMobile } from "react-device-detect";
 import api from "../../utils/api";
 import SubmitButton from "../../components/SubmitButton";
 
-const Login = () => {
+interface LoginProps {
+  onClose?: () => void;
+  isSignupInitial?: boolean;
+}
+
+const Login: React.FC<LoginProps> = ({ onClose, isSignupInitial }) => {
   const dispatch = useAppDispatch();
   const userState = useAppSelector(selectUserData);
   const { socketUser } = useWebsocketUser();
@@ -24,6 +29,18 @@ const Login = () => {
   });
 
   const [isDemoLogin, setIsDemoLogin] = React.useState(false); // Track Demo Login
+  const [isSignup, setIsSignup] = React.useState(isSignupInitial || false);
+  const [signupForm, setSignupForm] = React.useState({
+    username: "",
+    password: "",
+    confirmPassword: "",
+    phone: "",
+  });
+  const [signupStatus, setSignupStatus] = React.useState<{loading: boolean, error: string, success: string}>({
+    loading: false,
+    error: "",
+    success: ""
+  });
 
   // React.useEffect(() => {
   //   api.get(`${process.env.REACT_APP_IP_API_URL}`).then((res) => {
@@ -41,6 +58,10 @@ const Login = () => {
       });
       localStorage.setItem("login-session", userState.user.sessionId);
 
+      if (onClose) {
+        onClose();
+      }
+
       if (
         userState.user.role &&
         ["admin", "1", "2", "3"].includes(userState.user.role)
@@ -51,6 +72,42 @@ const Login = () => {
       return isMobile ? navigate.go("/match/4/in-play") : navigate.go("/");
     }
   }, [userState]);
+
+  const handleSignupForm = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSignupForm({ ...signupForm, [e.target.name]: e.target.value });
+  };
+
+  const handleSignup = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (signupForm.password !== signupForm.confirmPassword) {
+      setSignupStatus({ ...signupStatus, error: "Passwords do not match!" });
+      return;
+    }
+
+    setSignupStatus({ ...signupStatus, loading: true, error: "" });
+    try {
+      const resultAction = await dispatch(registerAction(signupForm) as any);
+      if (registerAction.fulfilled.match(resultAction)) {
+        setSignupStatus({ 
+          loading: false, 
+          error: "", 
+          success: "Registration successful! Please login with your credentials." 
+        });
+        setTimeout(() => {
+          setIsSignup(false);
+          setSignupStatus({ loading: false, error: "", success: "" });
+        }, 3000);
+      } else {
+        setSignupStatus({ 
+          loading: false, 
+          error: resultAction.payload as string || "Registration failed", 
+          success: "" 
+        });
+      }
+    } catch (err) {
+      setSignupStatus({ loading: false, error: "Something went wrong", success: "" });
+    }
+  };
 
   const handleForm = (e: React.ChangeEvent<HTMLInputElement>) => {
     setLoginForm({ ...loginForm, [e.target.name]: e.target.value });
@@ -75,7 +132,18 @@ const Login = () => {
           justifyContent: "center",
           alignItems: "center",
           minHeight: "100vh",
-          fontWeight:"500"
+          fontWeight:"500",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 99999
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget && onClose) {
+            onClose();
+          }
         }}
       >
         <div className="loginInner1 ">
@@ -87,16 +155,17 @@ const Login = () => {
             <div className="d-flex justify-content-between align-items-center w-100">
               {/* Back Arrow */}
               <div>
-                <i
+                {/* <i
                   className="fas fa-arrow-left text-white"
                   style={{ fontSize: "20px", cursor: "pointer" }}
-                ></i>
+                ></i> */}
               </div>
 
               {/* Close Icon */}
               <img
                 src="/assets/close.svg" // 👈 yaha apna correct icon path daal dena
                 alt="close"
+                onClick={() => onClose && onClose()}
                 style={{ cursor: "pointer", width: "24px", height: "24px" }}
               />
             </div>
@@ -104,11 +173,90 @@ const Login = () => {
             <div className="d-flex align-items-center justify-content-center my-2">
               {" "}
               <img
-                src="/imgs/image.png"
+                src="/imgs/reddyannalogo.png"
                 className="logo-login"
                 style={{ width: "230px" }}
               />
             </div>
+            {isSignup ? (
+              <div className="text-white my-2">
+                <h4 className="text-center mb-4">Create an Account</h4>
+                <form onSubmit={handleSignup}>
+                  {signupStatus.error && <div className="alert alert-danger p-2 mb-3" style={{fontSize: '12px'}}>{signupStatus.error}</div>}
+                  {signupStatus.success && <div className="alert alert-success p-2 mb-3" style={{fontSize: '12px'}}>{signupStatus.success}</div>}
+                  
+                  <div className="form-group m-b-15">
+                    <label className="text-light">Mobile Number</label>
+                    <input
+                      name="phone"
+                      placeholder="Enter Mobile Number"
+                      type="text"
+                      className="form-control"
+                      onChange={handleSignupForm}
+                      value={signupForm.phone}
+                      required
+                    />
+                  </div>
+                  <div className="form-group m-b-15">
+                    <label className="text-light">User ID</label>
+                    <input
+                      name="username"
+                      placeholder="Choose Username"
+                      type="text"
+                      className="form-control"
+                      onChange={handleSignupForm}
+                      value={signupForm.username}
+                      required
+                    />
+                  </div>
+                  <div className="form-group m-b-15">
+                    <label className="text-light">Password</label>
+                    <input
+                      name="password"
+                      placeholder="Password"
+                      type="password"
+                      className="form-control"
+                      onChange={handleSignupForm}
+                      value={signupForm.password}
+                      required
+                    />
+                  </div>
+                  <div className="form-group m-b-15">
+                    <label className="text-light">Confirm Password</label>
+                    <input
+                      name="confirmPassword"
+                      placeholder="Confirm Password"
+                      type="password"
+                      className="form-control"
+                      onChange={handleSignupForm}
+                      value={signupForm.confirmPassword}
+                      required
+                    />
+                  </div>
+                  
+                  <div className="form-group text-center mt-4">
+                    <SubmitButton
+                      type="submit"
+                      className="btn btn-submit btn-login w-100"
+                      style={{ background: "#2C4F58", fontWeight: "700", padding: "10px" }}
+                    >
+                      Register Now
+                      {signupStatus.loading && <i className="ml-2 fas fa-spinner fa-spin"></i>}
+                    </SubmitButton>
+                  </div>
+
+                  <div className="mt-4 text-center">
+                    <span>Already have an account? </span>
+                    <span 
+                      style={{color: '#ffeb3b', cursor: 'pointer', fontWeight: 'bold'}} 
+                      onClick={() => setIsSignup(false)}
+                    >
+                      Login here
+                    </span>
+                  </div>
+                </form>
+              </div>
+            ) : (
             <form
               onSubmit={(e) => handleSubmit(e)}
               role="form"
@@ -203,11 +351,15 @@ const Login = () => {
                   >
                     Terms of Service
                   </a>{" "}
-                  apply.
                 </small>
+              </div>
+              <div className="mt-3 text-center">
+                 <span className="text-white">Don't have an account? </span>
+                 <span style={{color: '#ffeb3b', cursor: 'pointer', fontWeight: 'bold'}} onClick={() => setIsSignup(true)}>Sign Up</span>
               </div>
               <div className="mt-2 text-center download-apk"></div>
             </form>
+            )}
           </div>
         </div>
       </div>
